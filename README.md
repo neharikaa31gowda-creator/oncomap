@@ -6,7 +6,7 @@ organ map, a curated gene-to-cohort mapper, a pan-cancer expression classifier
 predictions, KMeans subtype discovery, and a PCA explorer — all on a FastAPI
 backend with a polished vanilla-JS frontend.
 
-> **⚠ Research only — not a diagnostic tool.**
+> ** Research only — not a diagnostic tool.**
 > All expression data in this project is **synthetic demo data** generated
 > locally (seed 42). It is not real TCGA data, no patient data is involved,
 > and no result here is clinical evidence or medical advice. Every metric
