@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OncoMap — TCGA Pan-Cancer Gene Expression Explorer</title>
+<meta name="description" content="OncoMap maps genes to TCGA cancer cohorts, trains a pan-cancer expression classifier on synthetic demo data, and discovers subtypes. Research only — not a diagnostic tool.">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">🧬</span><div><strong>OncoMap</strong><small>TCGA PAN-CANCER · RESEARCH</small></div></div>
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="mapper">Gene Mapper</button>
+    <button data-tab="classifier">Classifier</button>
+    <button data-tab="predict">Predict</button>
+    <button data-tab="subtypes">Subtypes</button>
+    <button data-tab="dataset">Dataset</button>
+  </nav>
+  <div class="top-status"><span class="dot" id="healthDot"></span><span id="healthText">Checking API…</span></div>
+</header>
+
+<div class="banner" role="note">
+  <strong>⚠ Research only — not a diagnostic tool.</strong>
+  All expression data in OncoMap is <strong>synthetic demo data</strong> generated for this project.
+  It is not real TCGA data, and no result here is clinical evidence or medical advice.
+</div>
+
+<main>
+  <!-- ============ OVERVIEW ============ -->
+  <section id="tab-overview" class="tab active">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">GENE-TO-ORGAN EXPLORER · 6 TCGA COHORTS · ~90 GENES</p>
+        <h1>Map cancer biology<br>to <em>anatomy.</em></h1>
+        <p class="lede">Choose a tumour site and see its organ light up. Search a gene to find
+        the cohorts it is linked to. Train a classifier on synthetic expression
+        data and explore the subtypes it finds — all in one place.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-goto="classifier">Train the classifier →</button>
+          <button class="btn ghost" data-goto="predict">Try a prediction →</button>
+        </div>
+        <div class="stat-row" id="datasetStats">
+          <div class="stat"><strong>—</strong><span>samples</span></div>
+          <div class="stat"><strong>—</strong><span>genes</span></div>
+          <div class="stat"><strong>—</strong><span>cohorts</span></div>
+          <div class="stat"><strong>100%</strong><span>synthetic</span></div>
+        </div>
+      </div>
+      <div class="map-card card">
+        <div class="card-head"><div><h2>2D organ map</h2><p>Select a cancer site to highlight its organ.</p></div><span class="pill" id="mapOrganLabel">Lungs</span></div>
+        <div class="map-stage">
+          <svg class="anatomy-svg" viewBox="0 0 400 620" role="img" aria-label="Front view anatomical illustration" id="anatomySvg">
+            <defs>
+              <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f1c89d"/><stop offset=".5" stop-color="#dba477"/><stop offset="1" stop-color="#bd805d"/></linearGradient>
+              <linearGradient id="cavity" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#553b3a"/><stop offset="1" stop-color="#342b31"/></linearGradient>
+              <filter id="organ-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g class="body-silhouette">
+              <path class="skin-shape" d="M175 91 Q151 91 132 103 L92 121 Q72 133 66 159 L53 211 Q49 228 62 232 Q75 235 80 219 L96 168 L101 238 Q103 259 109 278 L121 325 Q124 341 116 364 L106 416 Q103 431 116 435 L124 486 Q126 503 142 503 L152 493 L158 420 L170 366 L182 420 L188 493 Q199 508 214 499 Q221 496 222 484 L232 435 Q247 431 244 414 L232 363 Q225 340 229 323 L241 277 Q247 257 248 237 L254 168 L270 219 Q275 235 288 232 Q301 228 297 211 L284 159 Q278 133 258 121 L218 103 Q199 91 175 91 Z"/>
+              <path class="skin-shape" d="M163 66 L163 104 Q181 116 199 104 L199 66 Z"/>
+              <path class="skin-shape" d="M164 25 Q166 8 182 10 Q207 12 215 35 L214 65 Q210 88 189 91 Q166 88 160 66 Z"/>
+              <path class="body-outline" d="M162 28 Q180 7 207 25 M162 38 Q176 45 188 34 L188 12 M188 36 L188 84 M169 54 Q178 61 187 55 M201 52 Q207 50 211 55 M170 70 Q182 75 194 69"/>
+              <path class="inner-cavity" d="M131 128 Q170 113 209 128 L222 238 Q229 272 218 309 L207 361 Q200 384 186 390 L169 390 Q149 385 143 361 L122 309 Q111 271 119 238 Z"/>
+              <path class="rib-lines" d="M128 145 Q170 127 212 145 M124 159 Q170 140 216 159 M122 174 Q170 154 218 174 M121 189 Q170 169 219 189 M122 204 Q170 185 218 204"/>
+              <path class="spine" d="M169 107 L169 127 M169 202 L169 243 M169 315 L169 369"/>
+            </g>
+            <g class="organs">
+              <path class="organ breast-organ" data-organ="Breast tissue" d="M104 171 Q119 153 139 164 Q153 175 145 195 Q128 208 112 197 Z"/><path class="organ breast-organ" data-organ="Breast tissue" d="M246 171 Q231 153 211 164 Q197 175 205 195 Q222 208 238 197 Z"/>
+              <path class="organ lung-organ" data-organ="Lungs" d="M162 142 Q149 122 136 140 Q125 159 128 192 Q130 215 148 214 Q163 211 166 192 Z"/><path class="organ lung-organ" data-organ="Lungs" d="M176 142 Q189 122 202 140 Q213 159 210 192 Q208 215 190 214 Q175 211 172 192 Z"/>
+              <path class="organ-detail" d="M132 177 Q148 177 162 164 M206 177 Q190 177 176 164 M168 139 L168 211 M158 165 L147 148 M180 165 L191 148"/>
+              <path class="heart-organ" d="M169 171 C159 158 147 169 153 183 L169 203 L185 183 C191 169 179 158 169 171 Z"/>
+              <path class="organ liver-organ" data-organ="Liver" d="M127 222 Q148 209 169 220 Q174 241 162 259 Q139 265 123 250 Z"/>
+              <path class="organ stomach-organ" data-organ="Stomach" d="M184 220 Q204 216 208 234 Q213 255 196 264 Q180 266 178 248 Q176 232 184 220 Z"/>
+              <path class="organ-detail" d="M169 207 L169 222 M180 227 Q188 231 196 226"/>
+              <path class="organ kidney-organ" data-organ="Kidneys" d="M126 267 Q109 258 109 278 Q110 298 127 302 Q141 297 138 280 Z"/><path class="organ kidney-organ" data-organ="Kidneys" d="M214 267 Q231 258 231 278 Q230 298 213 302 Q199 297 202 280 Z"/>
+              <path class="organ-detail" d="M137 283 Q150 287 159 300 M203 283 Q190 287 181 300"/>
+              <path class="organ colon-organ" data-organ="Colon" d="M145 275 Q134 270 134 285 L134 326 Q134 340 149 340 L191 340 Q206 340 206 326 L206 285 Q206 270 195 275 M147 284 L147 323 Q147 328 152 328 L188 328 Q193 328 193 323 L193 284"/>
+              <path class="intestine-detail" d="M151 291 Q159 284 166 292 Q173 300 181 291 M151 304 Q158 296 166 305 Q174 313 183 303 M151 318 Q160 310 168 318 Q176 325 186 315"/>
+              <ellipse class="organ prostate-organ" data-organ="Prostate" cx="170" cy="357" rx="13" ry="9"/>
+              <path class="organ bone-organ" data-organ="Soft tissue / bone" d="M137 407 Q144 400 151 408 L148 480 Q143 489 136 480 Z M190 408 Q197 400 204 407 L205 480 Q198 489 192 480 Z"/>
+            </g>
+            <text x="170" y="603" text-anchor="middle" class="anatomy-caption">FRONT VIEW · ANATOMICAL ILLUSTRATION</text>
+          </svg>
+          <div class="map-overlay"><span class="glow-dot" id="mapDot"></span><span id="mapOverlayText">Lungs</span></div>
+        </div>
+        <div class="site-legend" id="siteLegend"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><h2>Cancer site explorer</h2><p>Choose a cohort to see its details and marker genes.</p></div><span class="pill">6 COHORTS</span></div>
+        <div class="site-list" id="siteList"></div>
+        <div class="selected-site" id="selectedSite"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>What OncoMap does</h2><p>A full research loop on synthetic expression data.</p></div></div>
+        <ol class="feature-list">
+          <li><strong>Gene Mapper</strong> — curated gene → cohort lookup with anatomical highlighting.</li>
+          <li><strong>Classifier</strong> — Logistic Regression vs Random Forest, 5-fold cross-validated, with a confusion-matrix heatmap and per-cohort marker genes.</li>
+          <li><strong>Predict</strong> — demo samples, gene sliders, CSV upload, and log-odds explanations for every prediction.</li>
+          <li><strong>Subtypes</strong> — KMeans subtype discovery per cohort with silhouette scores, plus a PCA scatter of the whole dataset.</li>
+          <li><strong>Dataset</strong> — the synthetic expression matrix, downloadable as CSV.</li>
+        </ol>
+        <p class="muted">Inspired by the original OncoMap prototype (NeetaMCavalay777/oncomap) — rebuilt here as a complete, working application with real trained models.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GENE MAPPER ============ -->
+  <section id="tab-mapper" class="tab">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><h2>Gene association mapper</h2><p>Search a gene to inspect linked tumour cohorts and sites.</p></div><span class="pill">CURATED LOOKUP</span></div>
+        <label class="input-label" for="geneSearch">SEARCH A GENE</label>
+        <div class="searchbox"><span>🔍</span><input id="geneSearch" placeholder="Try EGFR, BRCA1, VHL…" autocomplete="off"></div>
+        <label class="input-label">GENE PANEL (<span id="geneCount">—</span>)</label>
+        <div class="gene-chips" id="geneChips"></div>
+        <button class="btn primary block" id="mapGeneBtn">🧬 Map gene to tumour site</button>
+        <p class="muted">This is a gene-to-cohort knowledge lookup, not a patient-level cancer prediction.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Association result</h2><p id="mapperResultSub">Select a gene to see mapped associations</p></div><span class="pill" id="mapperGenePill">—</span></div>
+        <div id="mapperResult" class="empty-state">No gene selected yet.</div>
+        <div id="geneDetail" class="gene-detail" hidden></div>
+        <div class="result-foot">⚠ Associations are educational and do not establish diagnosis, causation, or individual risk.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLASSIFIER ============ -->
+  <section id="tab-classifier" class="tab">
+    <div class="card">
+      <div class="card-head"><div><h2>Pan-cancer classifier</h2><p>Trains on 720 synthetic samples (120 per cohort) with 5-fold cross-validation.</p></div><span class="pill" id="trainStatusPill">NOT TRAINED</span></div>
+      <div class="row">
+        <button class="btn primary" id="trainBtn">▶ Train both models</button>
+        <button class="btn ghost" id="reportBtn">📄 Generate report</button>
+        <span class="muted" id="trainNote">Training takes a few seconds. Metrics are cross-validated on synthetic demo data.</span>
+      </div>
+      <div id="classifierEmpty" class="empty-state">No model trained yet — press “Train both models”.</div>
+      <div id="classifierResults" hidden>
+        <div class="metric-cards" id="metricCards"></div>
+        <div class="grid-2">
+          <div>
+            <h3>Model comparison</h3>
+            <table class="table" id="modelTable"><thead><tr><th>Model</th><th>Accuracy</th><th>Balanced acc.</th><th>Macro F1</th></tr></thead><tbody></tbody></table>
+            <h3>Per-class metrics — Logistic Regression</h3>
+            <table class="table" id="perClassTable"><thead><tr><th>Cohort</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody></tbody></table>
+          </div>
+          <div>
+            <h3>Confusion matrix — Logistic Regression</h3>
+            <p class="muted">Rows = true cohort, columns = predicted cohort.</p>
+            <div id="confusionMatrix"></div>
+          </div>
+        </div>
+        <h3>Top marker genes per cohort <span class="muted">(logistic-regression coefficients)</span></h3>
+        <div id="markerBars"></div>
+        <h3>Random Forest — top genes <span class="muted">(feature importances)</span></h3>
+        <div id="rfBars"></div>
+        <pre id="reportOut" class="report-out" hidden></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREDICT ============ -->
+  <section id="tab-predict" class="tab">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><h2>Predict a cohort</h2><p>From gene-expression values. Missing genes are filled with training medians.</p></div><span class="pill">EXPLAINABLE</span></div>
+        <div id="predictNeedsTrain" class="empty-state">Train a model first (Classifier tab) before predicting.</div>
+        <div id="predictForm" hidden>
+          <label class="input-label">DEMO SAMPLE — PICK A COHORT</label>
+          <div class="demo-pick" id="demoPick"></div>
+          <button class="btn primary block" id="demoPredictBtn">🎲 Generate demo sample &amp; predict</button>
+          <p class="muted" id="demoNote">A fresh synthetic sample is drawn from the chosen cohort and predicted.</p>
+          <label class="input-label">OR TUNE MARKER GENES YOURSELF</label>
+          <div id="geneSliders"></div>
+          <button class="btn ghost block" id="sliderPredictBtn">Predict from sliders</button>
+          <label class="input-label">OR UPLOAD A CSV</label>
+          <p class="muted">One sample per row, gene names as columns, optional <code>sample</code> column. Missing genes are median-filled.</p>
+          <input type="file" id="csvFile" accept=".csv">
+          <button class="btn ghost" id="csvPredictBtn">Upload &amp; predict</button>
+          <div id="uploadResults"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Prediction result</h2><p id="predictSub">No prediction yet</p></div><span class="pill" id="predictPill">—</span></div>
+        <div id="predictEmpty" class="empty-state">Run a demo prediction, tune the sliders, or upload a CSV.</div>
+        <div id="predictResult" hidden>
+          <div class="pred-head"><div><span class="muted">PREDICTED COHORT</span><h3 id="predCohort">—</h3><p class="muted" id="predCohortName"></p></div><div class="gauge"><strong id="predConf">—</strong><span>confidence</span></div></div>
+          <div id="probBars"></div>
+          <h3>Why this prediction? <span class="muted">(top log-odds contributions)</span></h3>
+          <div id="contribBars"></div>
+          <p class="muted" id="predExtra"></p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>Prediction history</h2><p>Latest predictions, stored in the local database.</p></div><button class="btn ghost" id="refreshHistory">Refresh</button></div>
+      <div id="historyTable"><p class="muted">No predictions yet.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ SUBTYPES ============ -->
+  <section id="tab-subtypes" class="tab">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><h2>Subtype discovery</h2><p>KMeans clustering within a cohort — k = 2–4, best silhouette wins.</p></div><span class="pill">KMEANS</span></div>
+        <div id="subtypeNeedsTrain" class="empty-state">Train a model first (Classifier tab).</div>
+        <div id="subtypeForm" hidden>
+          <label class="input-label">COHORT</label>
+          <div class="demo-pick" id="subtypePick"></div>
+          <label class="input-label">CLUSTERS (K)</label>
+          <select id="subtypeK"><option value="">Auto (best of 2–4)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+          <button class="btn primary block" id="discoverBtn">🔍 Discover subtypes</button>
+          <div id="subtypeResult"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>PCA scatter — all cohorts</h2><p id="pcaNote">2-component PCA on the scaled, selected genes.</p></div><span class="pill">EXPLORATORY</span></div>
+        <div id="pcaNeedsTrain" class="empty-state">Train a model first to see the PCA scatter.</div>
+        <canvas id="pcaCanvas" width="640" height="440" hidden></canvas>
+        <div class="legend" id="pcaLegend"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DATASET ============ -->
+  <section id="tab-dataset" class="tab">
+    <div class="card">
+      <div class="card-head"><div><h2>Synthetic dataset</h2><p>720 samples · 120 per cohort · ~90 genes. Generated with seed 42 — fully reproducible.</p></div><a class="btn primary" href="/api/dataset/download">⬇ Download CSV</a></div>
+      <div class="metric-cards" id="datasetCards"></div>
+      <h3>Samples per cohort</h3>
+      <div id="cohortBars"></div>
+      <h3>About this data</h3>
+      <p class="muted">Expression values are log2-style measurements drawn from a seeded random
+      distribution, with each cohort's marker genes shifted upward (+1.2 to +1.8) so the
+      classifier has real signal to learn. Patient IDs look like TCGA barcodes
+      (<code>TCGA-BR-0001</code>) but are invented. <strong>This is not real TCGA data.</strong>
+      Any metric reported by OncoMap describes model behaviour on this synthetic data only.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>OncoMap — TCGA pan-cancer gene-expression research platform · Synthetic demo data · Research only, not a diagnostic tool.</p>
+  <p class="muted">Gene-to-cohort map inspired by the original OncoMap prototype (github.com/NeetaMCavalay777/oncomap). Anatomical illustration adapted from its frontend.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
