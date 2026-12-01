@@ -82,6 +82,14 @@ Docker:
 docker build -t oncomap . && docker run -p 8000:8000 oncomap
 ```
 
+Deploy to Render (free, gives the app a public link):
+
+1. Create a free account at https://render.com and connect your GitHub.
+2. Dashboard → **New +** → **Blueprint** → pick the `oncomap` repo (uses `render.yaml`).
+3. Render builds the Docker image and gives you a public URL like
+   `https://oncomap.onrender.com`. Free services spin down after inactivity,
+   so the first load after a while can take about a minute.
+
 ## API
 
 | Method | Endpoint | Description |

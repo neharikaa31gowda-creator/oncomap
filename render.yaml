@@ -1,0 +1,12 @@
+# Render blueprint for OncoMap — deploy with "New + > Blueprint" in the Render dashboard.
+# Uses the repo's Dockerfile. Free plan: spins down after inactivity, first load can take ~1 min.
+services:
+  - type: web
+    name: oncomap
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ONCOMAP_DATABASE_URL
+        value: sqlite:///./oncomap.db
