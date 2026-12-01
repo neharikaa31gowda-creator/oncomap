@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+oncomap.db
+test_oncomap.db
+*.db
+.pytest_cache/
+models/
