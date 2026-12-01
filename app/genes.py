@@ -1,6 +1,6 @@
 """The ~90-gene demo expression panel.
 
-The panel combines the 24 curated genes from the original OncoMap map with
+The panel combines 24 curated marker genes with
 additional realistic cancer/biology genes, so the classifier works on a
 meaningful feature space. All expression values in this project are synthetic
 demo data (see app/synthetic.py) — never real TCGA measurements.

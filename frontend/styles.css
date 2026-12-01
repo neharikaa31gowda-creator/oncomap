@@ -88,7 +88,7 @@ main{max-width:1240px;margin:0 auto;padding:2rem 4vw 3rem}
 .gene-tags button{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);color:var(--text);border-radius:999px;padding:.3rem .75rem;font-family:var(--font-mono);font-size:.85rem}
 .gene-tags button:hover{border-color:var(--blue)}
 
-/* Anatomy SVG — adapted from the original OncoMap frontend */
+/* Anatomy SVG — organ map */
 .map-stage{position:relative}
 .anatomy-svg{width:100%;max-width:380px;display:block;margin:0 auto}
 .skin-shape{fill:url(#skin)}

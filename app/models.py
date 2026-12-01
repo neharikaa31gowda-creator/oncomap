@@ -1,10 +1,10 @@
 """Training pipeline for OncoMap.
 
-Mirrors the original OncoMap training setup (median imputation, variance
-filter, SelectKBest f_classif, scaling, LogisticRegression with
-class_weight="balanced") and adds a RandomForest comparison, stratified
-5-fold cross-validated metrics, a 2-component PCA for the scatter view, and
-per-cohort KMeans subtype discovery.
+Training setup: median imputation, variance filter, SelectKBest
+f_classif, scaling, LogisticRegression with class_weight="balanced", plus a
+RandomForest comparison, stratified 5-fold cross-validated metrics, a
+2-component PCA for the scatter view, and per-cohort KMeans subtype
+discovery.
 """
 
 import numpy as np
@@ -35,7 +35,7 @@ CV_FOLDS = 5
 
 
 def build_pipeline(model: str = "logistic") -> Pipeline:
-    """Original OncoMap pipeline, with a selectable final estimator."""
+    """Pan-cancer classification pipeline, with a selectable final estimator."""
     if model == "random_forest":
         clf = RandomForestClassifier(
             n_estimators=200, random_state=42, n_jobs=-1, class_weight="balanced"

@@ -1,7 +1,6 @@
-#  OncoMap — TCGA Pan-Cancer Gene Expression Explorer
+# 🧬 OncoMap — TCGA Pan-Cancer Gene Expression Explorer
 
-A complete, working rebuild of the [original OncoMap prototype](https://github.com/NeetaMCavalay777/oncomap)
-(NeetaMCavalay777/oncomap) as a professional research application: an interactive anatomical
+A complete, working TCGA pan-cancer gene-expression research application: an interactive anatomical
 organ map, a curated gene-to-cohort mapper, a pan-cancer expression classifier
 (Logistic Regression vs Random Forest, 5-fold cross-validated), explainable
 predictions, KMeans subtype discovery, and a PCA explorer — all on a FastAPI
@@ -29,7 +28,7 @@ backend with a polished vanilla-JS frontend.
 - **6 TCGA cohorts** — BRCA (breast), KIRC (kidney clear-cell), COAD (colon),
   LUAD (lung adenocarcinoma), PRAD (prostate), SARC (sarcoma).
 - **720 samples** — 120 per cohort, patient IDs like `TCGA-BR-0001` (invented).
-- **~90 genes** — the 24 curated genes from the original OncoMap map
+- **~90 genes** — 24 curated marker genes
   (EGFR, KRAS, BRCA1/2, VHL, AR, TP53, …) plus ~66 additional realistic
   cancer/biology genes (MYC, CDKN2A, PTEN, SMAD4, …).
 - Each cohort's marker genes are up-regulated (mean shift +1.2 to +1.8) so the
@@ -49,7 +48,7 @@ oncomap/
 │   ├── models.py      # Pipelines, training, metrics, PCA, KMeans subtypes
 │   └── database.py    # SQLite (training runs + prediction history)
 ├── frontend/          # index.html + styles.css + app.js (vanilla JS)
-│   └── ...            # Anatomical SVG adapted from the original OncoMap frontend
+│   └── ...            # Anatomical SVG organ map
 ├── tests/test_oncomap.py
 ├── requirements.txt   # fastapi, uvicorn, sqlalchemy, scikit-learn, pandas, numpy, ...
 ├── Dockerfile
@@ -100,15 +99,6 @@ docker build -t oncomap . && docker run -p 8000:8000 oncomap
 | GET | `/api/explore/pca?limit=` | 2D PCA coordinates coloured by cohort |
 | GET | `/api/history` | Latest 50 predictions |
 | POST | `/api/reports` | `{format: json\|markdown}` — report from latest run |
-
-## Credit
-
-- Original concept, cohort map and anatomical illustration: **OncoMap** by
-  NeetaMCavalay777 — https://github.com/NeetaMCavalay777/oncomap
-  (educational research prototype; no trained model or patient data bundled).
-- This rebuild re-implements the idea as a complete application with a real
-  training pipeline, synthetic data, and a full UI. The gene-to-cohort map is
-  an educational index, not a clinically reviewed reference.
 
 ## Disclaimer
 

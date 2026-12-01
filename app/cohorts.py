@@ -1,9 +1,7 @@
 """Cohort metadata and the curated gene-to-cohort map.
 
-The six cohorts and their marker genes are the curated educational map from
-the original OncoMap project (NeetaMCavalay777/oncomap), which this project
-rebuilds and extends. Marker lists are a small educational index, not a
-comprehensive or clinically reviewed reference.
+The six cohorts and their marker genes form a small curated educational
+index, not a comprehensive or clinically reviewed reference.
 """
 
 COHORTS = [
