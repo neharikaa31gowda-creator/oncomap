@@ -1,4 +1,4 @@
-# 🧬 OncoMap — TCGA Pan-Cancer Gene Expression Explorer
+#  OncoMap — TCGA Pan-Cancer Gene Expression Explorer
 
 A complete, working rebuild of the [original OncoMap prototype](https://github.com/NeetaMCavalay777/oncomap)
 (NeetaMCavalay777/oncomap) as a professional research application: an interactive anatomical
