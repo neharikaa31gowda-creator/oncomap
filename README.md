@@ -1,4 +1,4 @@
-# 🧬 OncoMap — TCGA Pan-Cancer Gene Expression Explorer
+# OncoMap — TCGA Pan-Cancer Gene Expression Explorer
 
 A complete, working TCGA pan-cancer gene-expression research application: an interactive anatomical
 organ map, a curated gene-to-cohort mapper, a pan-cancer expression classifier
