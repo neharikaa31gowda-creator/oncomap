@@ -1,13 +1,3 @@
----
-title: OncoMap
-emoji: 🧬
-colorFrom: purple
-colorTo: blue
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # OncoMap
 
 A small research app I built to explore cancer gene-expression data — the kind of data from TCGA, the big public cancer genomics project. You can click around an organ map, look up genes, train a classifier that guesses the cancer type from expression levels, and poke around for subtypes in the data.
