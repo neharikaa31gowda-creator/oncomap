@@ -101,7 +101,7 @@
     $('siteList').innerHTML = cohorts.map(function (c) {
       return '<button class="site-row" data-cohort="' + c.id + '">' +
         '<span class="site-badge" style="color:' + c.color + ';background:' + c.color + '22">' + c.id + '</span>' +
-        '<span class="site-copy"><b>' + esc(c.name) + '</b><small>' + esc(c.organ) + '</small></span><span>›</span></button>';
+        '<span class="site-copy"><b>' + esc(c.name) + '</b><small>' + esc(c.organ) + '</small></span></button>';
     }).join('');
     document.querySelectorAll('.site-row').forEach(function (btn) {
       btn.addEventListener('click', function () { selectCohort(btn.dataset.cohort); });
@@ -190,7 +190,7 @@
       if (info.cohorts.length) {
         $('mapperResult').innerHTML = info.cohorts.map(function (a) {
           return '<button class="association" data-cohort="' + a.cohort_id + '"><span class="assoc-dot" style="background:' + a.color + '"></span>' +
-            '<span><b>' + selectedGene + ' ↔ ' + a.cohort_id + '</b><small>' + esc(a.cohort_name) + ' · ' + esc(a.organ) + '</small></span><span>›</span></button>';
+            '<span><b>' + selectedGene + ' — ' + a.cohort_id + '</b><small>' + esc(a.cohort_name) + ' · ' + esc(a.organ) + '</small></span></button>';
         }).join('');
         document.querySelectorAll('#mapperResult .association').forEach(function (btn) {
           btn.addEventListener('click', function () { selectCohort(btn.dataset.cohort); showTab('overview'); });
@@ -234,7 +234,7 @@
       $('healthText').textContent = 'API online · model trained';
       toast('Models trained — Logistic Regression and Random Forest, 5-fold CV.');
     } catch (e) { toast('Training failed: ' + e.message, true); }
-    btn.disabled = false; btn.textContent = '▶ Train both models';
+    btn.disabled = false; btn.textContent = 'Train both models';
   });
   async function loadMetrics() {
     try {
@@ -300,8 +300,8 @@
       cm[i].forEach(function (v, j) {
         var a = max ? v / max : 0;
         var bg = i === j
-          ? 'rgba(45,212,191,' + (0.25 + 0.75 * a).toFixed(2) + ')'
-          : 'rgba(139,92,246,' + (0.08 + 0.6 * a).toFixed(2) + ')';
+          ? 'rgba(13,122,95,' + (0.22 + 0.6 * a).toFixed(2) + ')'
+          : 'rgba(28,23,16,' + (0.05 + 0.35 * a).toFixed(2) + ')';
         html += '<div class="cm-cell" style="background:' + bg + '">' + v + '</div>';
       });
     });
@@ -339,7 +339,7 @@
   $('demoPredictBtn').addEventListener('click', async function () {
     try {
       var res = await api('/api/predict/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cohort: demoCohort }) });
-      renderPrediction(res, 'Demo sample drawn from ' + demoCohort + (res.correct ? ' — predicted correctly ✓' : ' — predicted as ' + res.predicted_cohort + ' (demo sample, not an error)'));
+      renderPrediction(res, 'Demo sample drawn from ' + demoCohort + (res.correct ? ' — predicted correctly' : ' — predicted as ' + res.predicted_cohort + ' (demo sample, not an error)'));
       loadHistory();
     } catch (e) { toast('Demo prediction failed: ' + e.message, true); }
   });
@@ -426,7 +426,7 @@
         }).join('') +
         '<p class="muted">Clusters are exploratory groupings in synthetic data — they are not validated cancer subtypes.</p>';
     } catch (e) { toast('Subtype discovery failed: ' + e.message, true); }
-    btn.disabled = false; btn.textContent = '🔍 Discover subtypes';
+    btn.disabled = false; btn.textContent = 'Discover subtypes';
   });
   var pcaLoaded = false;
   async function loadPca() {
@@ -443,9 +443,9 @@
       var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
       var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
       ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(255,255,255,.12)';
+      ctx.strokeStyle = 'rgba(28,23,16,.16)';
       ctx.strokeRect(pad, pad, W - 2 * pad, H - 2 * pad);
-      ctx.fillStyle = '#a89fc4'; ctx.font = '11px monospace';
+      ctx.fillStyle = '#6b5f4c'; ctx.font = '11px "JetBrains Mono", monospace';
       ctx.fillText('PC1', W - pad - 24, H - 12);
       ctx.fillText('PC2', 8, pad - 8);
       data.points.forEach(function (p) {
